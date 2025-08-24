@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Advanced Components</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #6f42c1 0%, #0d6efd 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .component-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #6f42c1;
+            border-bottom: 2px solid #6f42c1;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .demo-box {
+            padding: 20px;
+            margin: 15px 0;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .btn-popover {
+            margin: 8px;
+            width: 120px;
+        }
+        .btn-tooltip {
+            margin: 8px;
+            width: 120px;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        .direction-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .component-card {
+            transition: transform 0.3s;
+        }
+        .component-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            font-size: 2rem;
+            color: #6f42c1;
+            margin-bottom: 15px;
+        }
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-rocket me-2"></i>Advanced Bootstrap Components</h1>
+            <p class="lead">Popovers, Tooltips, and Toasts with Interactive Examples</p>
+        </div>
+
+        <!-- Popovers Section -->
+        <div class="component-section">
+            <h2><i class="fas fa-comment-dots me-2"></i>Popovers</h2>
+            <p class="lead">Popovers are small overlays of content for housing secondary information.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-directions"></i>
+                            </div>
+                            <h4 class="card-title">Popover Directions</h4>
+                            <p class="card-text">Popovers can be positioned in four different directions.</p>
+                            
+                            <div class="direction-container">
+                                <button type="button" class="btn btn-primary btn-popover" data-bs-toggle="popover" data-bs-placement="top" data-bs-content="This is a popover on top">Top</button>
+                                <button type="button" class="btn btn-success btn-popover" data-bs-toggle="popover" data-bs-placement="right" data-bs-content="This is a popover on the right">Right</button>
+                                <button type="button" class="btn btn-warning btn-popover" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-content="This is a popover on the bottom">Bottom</button>
+                                <button type="button" class="btn btn-danger btn-popover" data-bs-toggle="popover" data-bs-placement="left" data-bs-content="This is a popover on the left">Left</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="card-title">Implementation Code</h4>
+                            <p class="card-text">Here's how to implement popovers with different directions:</p>
+                            
+                            <div class="code-example">
+                                <pre><code>
+// HTML
+&lt;button type="button" class="btn btn-primary"
+        data-bs-toggle="popover" data-bs-placement="top"
+        data-bs-content="Top popover content"&gt;
+    Top Popover
+&lt;/button&gt;
+
+// JavaScript
+var popoverTriggerList = [].slice.call(
+    document.querySelectorAll('[data-bs-toggle="popover"]')
+);
+var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+    return new bootstrap.Popover(popoverTriggerEl);
+});
+                                </code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-box">
+                <h4>Interactive Popover Example</h4>
+                <p>Click the button below to toggle a popover with custom HTML content:</p>
+                <button type="button" class="btn btn-purple" data-bs-toggle="popover" data-bs-html="true" 
+                    data-bs-content="<i class='fas fa-star text-warning'></i> Custom HTML with icon <i class='fas fa-heart text-danger'></i>">
+                    <i class="fas fa-magic me-1"></i> Popover with HTML
+                </button>
+            </div>
+        </div>
+
+        <!-- Tooltips Section -->
+        <div class="component-section">
+            <h2><i class="fas fa-mouse-pointer me-2"></i>Tooltips</h2>
+            <p class="lead">Tooltips are small text hints that appear when hovering over elements.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-compass"></i>
+                            </div>
+                            <h4 class="card-title">Tooltip Directions</h4>
+                            <p class="card-text">Tooltips can be positioned in four different directions.</p>
+                            
+                            <div class="direction-container">
+                                <button type="button" class="btn btn-primary btn-tooltip" data-bs-toggle="tooltip" data-bs-placement="top" title="Tooltip on top">Top</button>
+                                <button type="button" class="btn btn-success btn-tooltip" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltip on right">Right</button>
+                                <button type="button" class="btn btn-warning btn-tooltip" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tooltip on bottom">Bottom</button>
+                                <button type="button" class="btn btn-danger btn-tooltip" data-bs-toggle="tooltip" data-bs-placement="left" title="Tooltip on left">Left</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="card-title">Implementation Code</h4>
+                            <p class="card-text">Here's how to implement tooltips with different directions:</p>
+                            
+                            <div class="code-example">
+                                <pre><code>
+// HTML
+&lt;button type="button" class="btn btn-primary"
+        data-bs-toggle="tooltip" data-bs-placement="top"
+        title="Tooltip on top"&gt;
+    Top Tooltip
+&lt;/button&gt;
+
+// JavaScript
+var tooltipTriggerList = [].slice.call(
+    document.querySelectorAll('[data-bs-toggle="tooltip"]')
+);
+var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl);
+});
+                                </code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-box">
+                <h4>Interactive Tooltip Examples</h4>
+                <p>Hover over these elements to see tooltips in action:</p>
+                <div class="d-flex justify-content-center flex-wrap gap-3">
+                    <span class="badge bg-primary" data-bs-toggle="tooltip" title="This is a primary badge">Primary Badge</span>
+                    <span class="badge bg-success" data-bs-toggle="tooltip" title="This is a success badge">Success Badge</span>
+                    <a href="#" data-bs-toggle="tooltip" title="This is a link tooltip">Hyperlink Tooltip</a>
+                    <i class="fas fa-info-circle text-info" data-bs-toggle="tooltip" title="Information icon tooltip"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toasts Section -->
+        <div class="component-section">
+            <h2><i class="fas fa-bell me-2"></i>Toasts</h2>
+            <p class="lead">Toasts are lightweight notifications designed to mimic push notifications.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h4 class="card-title">Toast Examples</h4>
+                            <p class="card-text">Click the buttons to show different toast notifications.</p>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-primary" id="basicToastBtn">
+                                    <i class="fas fa-bell me-1"></i> Basic Toast
+                                </button>
+                                <button type="button" class="btn btn-success" id="successToastBtn">
+                                    <i class="fas fa-check-circle me-1"></i> Success Toast
+                                </button>
+                                <button type="button" class="btn btn-danger" id="errorToastBtn">
+                                    <i class="fas fa-exclamation-circle me-1"></i> Error Toast
+                                </button>
+                                <button type="button" class="btn btn-info" id="autoHideToastBtn">
+                                    <i class="fas fa-clock me-1"></i> Auto-hide Toast
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="component-card card h-100">
+                        <div class="card-body">
+                            <div class="icon-box">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="card-title">Implementation Code</h4>
+                            <p class="card-text">Here's how to implement toasts with Bootstrap:</p>
+                            
+                            <div class="code-example">
+                                <pre><code>
+// HTML
+&lt;div class="toast" role="alert" aria-live="assertive" aria-atomic="true"&gt;
+    &lt;div class="toast-header"&gt;
+        &lt;strong class="me-auto"&gt;Bootstrap&lt;/strong&gt;
+        &lt;small&gt;11 mins ago&lt;/small&gt;
+        &lt;button type="button" class="btn-close" data-bs-dismiss="toast"&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="toast-body"&gt;
+        Hello, world! This is a toast message.
+    &lt;/div&gt;
+&lt;/div&gt;
+
+// JavaScript
+var toastEl = document.getElementById('myToast');
+var toast = new bootstrap.Toast(toastEl);
+toast.show();
+                                </code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-box">
+                <h4>Toast Placement Options</h4>
+                <p>Toasts can be positioned in different areas of the screen:</p>
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <button type="button" class="btn btn-outline-primary" id="topLeftToast">Top Left</button>
+                    <button type="button" class="btn btn-outline-primary" id="topCenterToast">Top Center</button>
+                    <button type="button" class="btn btn-outline-primary" id="topRightToast">Top Right</button>
+                    <button type="button" class="btn btn-outline-primary" id="bottomLeftToast">Bottom Left</button>
+                    <button type="button" class="btn btn-outline-primary" id="bottomCenterToast">Bottom Center</button>
+                    <button type="button" class="btn btn-outline-primary" id="bottomRightToast">Bottom Right</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <!-- Bootstrap JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize Popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+
+        // Initialize Tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+        // Toast Creation Function
+        function createToast(type, title, message, autohide = true, delay = 5000) {
+            const toastContainer = document.querySelector('.toast-container');
+            
+            const toastId = 'toast-' + Math.floor(Math.random() * 1000);
+            const toastEl = document.createElement('div');
+            toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+            toastEl.setAttribute('role', 'alert');
+            toastEl.setAttribute('aria-live', 'assertive');
+            toastEl.setAttribute('aria-atomic', 'true');
+            toastEl.setAttribute('data-bs-autohide', autohide);
+            toastEl.setAttribute('data-bs-delay', delay);
+            toastEl.id = toastId;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'danger') icon = 'exclamation-circle';
+            if (type === 'warning') icon = 'exclamation-triangle';
+            
+            toastEl.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-${icon} me-2"></i>
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            `;
+            
+            toastContainer.appendChild(toastEl);
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+            
+            // Remove the toast from DOM after it's hidden
+            toastEl.addEventListener('hidden.bs.toast', function () {
+                toastEl.remove();
+            });
+        }
+
+        // Toast Button Event Listeners
+        document.getElementById('basicToastBtn').addEventListener('click', function() {
+            createToast('primary', 'Basic Toast', 'This is a basic toast notification.');
+        });
+
+        document.getElementById('successToastBtn').addEventListener('click', function() {
+            createToast('success', 'Success Toast', 'Operation completed successfully!');
+        });
+
+        document.getElementById('errorToastBtn').addEventListener('click', function() {
+            createToast('danger', 'Error Toast', 'An error occurred. Please try again.');
+        });
+
+        document.getElementById('autoHideToastBtn').addEventListener('click', function() {
+            createToast('info', 'Auto-hide Toast', 'This toast will automatically disappear after 3 seconds.', true, 3000);
+        });
+
+        // Positioned Toasts
+        function createPositionedToast(position, type, message) {
+            const toastId = 'toast-' + Math.floor(Math.random() * 1000);
+            const toastEl = document.createElement('div');
+            toastEl.className = `toast align-items-center text-white bg-${type} border-0`;
+            toastEl.setAttribute('role', 'alert');
+            toastEl.setAttribute('aria-live', 'assertive');
+            toastEl.setAttribute('aria-atomic', 'true');
+            toastEl.id = toastId;
+            
+            toastEl.innerHTML = `
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="fas fa-info-circle me-2"></i>
+                        ${message} (${position})
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            `;
+            
+            // Create a container for the specific position
+            let container = document.querySelector(`.toast-container-${position}`);
+            if (!container) {
+                container = document.createElement('div');
+                container.className = `toast-container toast-container-${position} position-fixed p-3`;
+                
+                // Set container position based on button clicked
+                switch(position) {
+                    case 'top-left':
+                        container.style.top = '20px';
+                        container.style.left = '20px';
+                        break;
+                    case 'top-center':
+                        container.style.top = '20px';
+                        container.style.left = '50%';
+                        container.style.transform = 'translateX(-50%)';
+                        break;
+                    case 'top-right':
+                        container.style.top = '20px';
+                        container.style.right = '20px';
+                        break;
+                    case 'bottom-left':
+                        container.style.bottom = '20px';
+                        container.style.left = '20px';
+                        break;
+                    case 'bottom-center':
+                        container.style.bottom = '20px';
+                        container.style.left = '50%';
+                        container.style.transform = 'translateX(-50%)';
+                        break;
+                    case 'bottom-right':
+                        container.style.bottom = '20px';
+                        container.style.right = '20px';
+                        break;
+                }
+                
+                document.body.appendChild(container);
+            }
+            
+            container.appendChild(toastEl);
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+            
+            // Remove the toast from DOM after it's hidden
+            toastEl.addEventListener('hidden.bs.toast', function () {
+                toastEl.remove();
+            });
+        }
+
+        // Positioned Toast Event Listeners
+        document.getElementById('topLeftToast').addEventListener('click', function() {
+            createPositionedToast('top-left', 'primary', 'Toast positioned at top left');
+        });
+
+        document.getElementById('topCenterToast').addEventListener('click', function() {
+            createPositionedToast('top-center', 'success', 'Toast positioned at top center');
+        });
+
+        document.getElementById('topRightToast').addEventListener('click', function() {
+            createPositionedToast('top-right', 'info', 'Toast positioned at top right');
+        });
+
+        document.getElementById('bottomLeftToast').addEventListener('click', function() {
+            createPositionedToast('bottom-left', 'warning', 'Toast positioned at bottom left');
+        });
+
+        document.getElementById('bottomCenterToast').addEventListener('click', function() {
+            createPositionedToast('bottom-center', 'danger', 'Toast positioned at bottom center');
+        });
+
+        document.getElementById('bottomRightToast').addEventListener('click', function() {
+            createPositionedToast('bottom-right', 'secondary', 'Toast positioned at bottom right');
+        });
+    </script>
+</body>
+</html>

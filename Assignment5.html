@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Layouts & Components</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding-top: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .demo-box {
+            padding: 15px;
+            margin: 10px 0;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        .container-demo {
+            background-color: #e9ecef;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+        }
+        .grid-box {
+            background-color: #0d6efd;
+            color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .media-object {
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .opacity-demo {
+            padding: 20px;
+            margin: 10px;
+            background-color: #0d6efd;
+            color: white;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .float-demo {
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .float-box {
+            width: 100px;
+            height: 100px;
+            background-color: #0d6efd;
+            color: white;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .shadow-demo {
+            padding: 30px;
+            margin: 15px;
+            background-color: white;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+        .hover-effect:hover {
+            transform: translateY(-5px);
+        }
+        .underline-opacity {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+        }
+        .underline-opacity:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #0d6efd;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out, opacity 0.25s ease-out;
+            opacity: 0.7;
+        }
+        .underline-opacity:hover:after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+            opacity: 1;
+        }
+        .code {
+            background-color: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">Bootstrap Layouts & Components</h1>
+        
+        <!-- Containers Section -->
+        <div class="section">
+            <h2>Containers</h2>
+            
+            <h4>.container (responsive fixed width container)</h4>
+            <div class="container container-demo">
+                <p>This is a <span class="code">.container</span> - it has a max-width at each responsive breakpoint.</p>
+            </div>
+            
+            <h4>.container-fluid (full width container)</h4>
+            <div class="container-fluid container-demo">
+                <p>This is a <span class="code">.container-fluid</span> - it's always 100% width.</p>
+            </div>
+            
+            <h4>.container-{breakpoint} (100% wide until breakpoint)</h4>
+            <div class="container-sm container-demo">
+                <p>This is a <span class="code">.container-sm</span> - 100% wide until small breakpoint.</p>
+            </div>
+            <div class="container-md container-demo">
+                <p>This is a <span class="code">.container-md</span> - 100% wide until medium breakpoint.</p>
+            </div>
+            <div class="container-lg container-demo">
+                <p>This is a <span class="code">.container-lg</span> - 100% wide until large breakpoint.</p>
+            </div>
+            <div class="container-xl container-demo">
+                <p>This is a <span class="code">.container-xl</span> - 100% wide until extra large breakpoint.</p>
+            </div>
+            <div class="container-xxl container-demo">
+                <p>This is a <span class="code">.container-xxl</span> - 100% wide until extra extra large breakpoint.</p>
+            </div>
+        </div>
+        
+        <!-- Grid System Section -->
+        <div class="section">
+            <h2>Grid System</h2>
+            
+            <h4>Equal width columns</h4>
+            <div class="row demo-box">
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+            </div>
+            
+            <h4>Setting one column width</h4>
+            <div class="row demo-box">
+                <div class="col">
+                    <div class="grid-box">.col (auto width)</div>
+                </div>
+                <div class="col-6">
+                    <div class="grid-box">.col-6 (50% width)</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col (auto width)</div>
+                </div>
+            </div>
+            
+            <h4>Variable width content</h4>
+            <div class="row justify-content-md-center demo-box">
+                <div class="col col-lg-2">
+                    <div class="grid-box">.col .col-lg-2</div>
+                </div>
+                <div class="col-md-auto">
+                    <div class="grid-box">.col-md-auto (variable width)</div>
+                </div>
+                <div class="col col-lg-2">
+                    <div class="grid-box">.col .col-lg-2</div>
+                </div>
+            </div>
+            
+            <h4>Responsive grid</h4>
+            <div class="row demo-box">
+                <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
+                    <div class="grid-box">.col-sm-12 .col-md-6 .col-lg-4 .col-xl-3</div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
+                    <div class="grid-box">.col-sm-12 .col-md-6 .col-lg-4 .col-xl-3</div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
+                    <div class="grid-box">.col-sm-12 .col-md-6 .col-lg-4 .col-xl-3</div>
+                </div>
+                <div class="col-sm-12 col-md-6 col-lg-4 col-xl-3">
+                    <div class="grid-box">.col-sm-12 .col-md-6 .col-lg-4 .col-xl-3</div>
+                </div>
+            </div>
+            
+            <h4>Row columns</h4>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 demo-box">
+                <div class="col">
+                    <div class="grid-box">.col (row-cols-1 on xs, row-cols-2 on sm, row-cols-4 on md)</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+                <div class="col">
+                    <div class="grid-box">.col</div>
+                </div>
+            </div>
+            
+            <h4>Nesting grid</h4>
+            <div class="row demo-box">
+                <div class="col-sm-8">
+                    <div class="grid-box">Level 1: .col-sm-8
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="grid-box" style="background-color: #198754;">Level 2: .col-sm-6</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="grid-box" style="background-color: #198754;">Level 2: .col-sm-6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="grid-box">Level 1: .col-sm-4</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Media Objects Section -->
+        <div class="section">
+            <h2>Media Objects</h2>
+            
+            <div class="media-object d-flex">
+                <div class="flex-shrink-0">
+                    <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="mt-0">Media heading</h5>
+                    <p>This is a media object example using flexbox. It's perfect for comment sections, blog posts, and more.</p>
+                </div>
+            </div>
+            
+            <div class="media-object d-flex">
+                <div class="flex-shrink-0">
+                    <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded-circle">
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h5 class="mt-0">Media with circle image</h5>
+                    <p>Using the rounded-circle class for a circular image. Perfect for user avatars.</p>
+                    <div class="media-object d-flex mt-3">
+                        <div class="flex-shrink-0">
+                            <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h5 class="mt-0">Nested media object</h5>
+                            <p>This is a nested media object, great for comment replies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="media-object d-flex">
+                <div class="flex-grow-1 me-3">
+                    <h5 class="mt-0">Media object with content on left</h5>
+                    <p>By changing the order of the flex items, we can position the image on the right.</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                </div>
+            </div>
+            
+            <h4>Media list</h4>
+            <ul class="list-unstyled">
+                <li class="media-object d-flex mb-3">
+                    <div class="flex-shrink-0">
+                        <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mt-0">List-based media object</h5>
+                        <p>Using media objects in a list is great for timelines and news feeds.</p>
+                    </div>
+                </li>
+                <li class="media-object d-flex mb-3">
+                    <div class="flex-shrink-0">
+                        <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mt-0">Another list item</h5>
+                        <p>This is another example of a media object in a list.</p>
+                    </div>
+                </li>
+                <li class="media-object d-flex">
+                    <div class="flex-shrink-0">
+                        <img src="https://via.placeholder.com/64" alt="Placeholder" class="rounded">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h5 class="mt-0">Third list item</h5>
+                        <p>And here's a third list item with media object.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Opacity Section -->
+        <div class="section">
+            <h2>Opacity</h2>
+            
+            <h4>Opacity utilities</h4>
+            <div class="demo-box">
+                <div class="opacity-demo opacity-100">.opacity-100 (100% opacity)</div>
+                <div class="opacity-demo opacity-75">.opacity-75 (75% opacity)</div>
+                <div class="opacity-demo opacity-50">.opacity-50 (50% opacity)</div>
+                <div class="opacity-demo opacity-25">.opacity-25 (25% opacity)</div>
+                <div class="opacity-demo opacity-10">.opacity-10 (10% opacity)</div>
+                <div class="opacity-demo opacity-0">.opacity-0 (0% opacity)</div>
+            </div>
+            
+            <h4>Opacity hover effects</h4>
+            <div class="demo-box">
+                <div class="opacity-demo opacity-100 hover-opacity" style="opacity: 1 !important;">Hover over me (opacity changes to 75%)</div>
+                <div class="opacity-demo opacity-75 hover-opacity" style="opacity: 0.75 !important;">Hover over me (opacity changes to 100%)</div>
+                <div class="opacity-demo opacity-50 hover-opacity" style="opacity: 0.5 !important;">Hover over me (opacity changes to 100%)</div>
+            </div>
+            
+            <style>
+                .hover-opacity {
+                    transition: opacity 0.3s ease;
+                    cursor: pointer;
+                }
+                .hover-opacity:hover {
+                    opacity: 0.75 !important;
+                }
+                .hover-opacity.opacity-75:hover,
+                .hover-opacity.opacity-50:hover {
+                    opacity: 1 !important;
+                }
+            </style>
+            
+            <h4>Opacity underline effect</h4>
+            <div class="demo-box">
+                <p>This is a paragraph with a <span class="underline-opacity">smooth underline effect</span> that changes opacity on hover.</p>
+                <p>Another example of <span class="underline-opacity">opacity underline</span> that appears on hover.</p>
+                <h3 class="d-inline-block underline-opacity">Heading with underline effect</h3>
+            </div>
+        </div>
+        
+        <!-- Floats Section -->
+        <div class="section">
+            <h2>Floats</h2>
+            
+            <h4>Basic floats</h4>
+            <div class="float-demo">
+                <div class="float-start float-box">.float-start</div>
+                <p>This text flows around the floated element. Floats are used to wrap text around images or other elements. The float-start class floats the element to the left.</p>
+            </div>
+            
+            <div class="float-demo">
+                <div class="float-end float-box">.float-end</div>
+                <p>This text flows around the floated element. Floats are used to wrap text around images or other elements. The float-end class floats the element to the right.</p>
+            </div>
+            
+            <div class="float-demo">
+                <div class="float-start float-box">.float-start</div>
+                <div class="float-end float-box">.float-end</div>
+                <p>This text flows between two floated elements. One is floated to the left and the other to the right. The text will wrap around both elements accordingly.</p>
+            </div>
+            
+            <h4>Responsive floats</h4>
+            <div class="float-demo">
+                <div class="float-sm-start float-md-end float-lg-start float-xl-end float-box">Responsive float</div>
+                <p>This element uses responsive float classes. It will float differently based on the screen size: start on small, end on medium, start on large, and end on extra large screens.</p>
+            </div>
+            
+            <h4>Clearing floats</h4>
+            <div class="float-demo">
+                <div class="float-start float-box">.float-start</div>
+                <div class="float-end float-box">.float-end</div>
+                <div class="clearfix"></div>
+                <p>After using the .clearfix class, this paragraph appears below the floated elements instead of wrapping around them.</p>
+            </div>
+            
+            <h4>Float none</h4>
+            <div class="float-demo">
+                <div class="float-start float-none float-box">.float-none</div>
+                <p>This element has the .float-none class, which disables any floating. It will appear in the normal flow of the document.</p>
+            </div>
+        </div>
+        
+        <!-- Shadows Section -->
+        <div class="section">
+            <h2>Shadows</h2>
+            
+            <h4>Shadow utilities</h4>
+            <div class="demo-box text-center">
+                <div class="shadow-none p-3 mb-5 bg-light rounded d-inline-block m-2">.shadow-none</div>
+                <div class="shadow-sm p-3 mb-5 bg-body rounded d-inline-block m-2">.shadow-sm</div>
+                <div class="shadow p-3 mb-5 bg-body rounded d-inline-block m-2">.shadow (regular)</div>
+                <div class="shadow-lg p-3 mb-5 bg-body rounded d-inline-block m-2">.shadow-lg</div>
+            </div>
+            
+            <h4>Shadow on hover</h4>
+            <div class="demo-box text-center">
+                <div class="shadow-sm p-3 mb-4 bg-body rounded d-inline-block m-2 hover-effect">Hover for larger shadow</div>
+                <div class="shadow p-3 mb-4 bg-body rounded d-inline-block m-2 hover-effect">Hover for larger shadow</div>
+                <div class="shadow-lg p-3 mb-4 bg-body rounded d-inline-block m-2 hover-effect">Hover for even larger shadow</div>
+            </div>
+            
+            <style>
+                .shadow-sm.hover-effect:hover {
+                    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+                }
+                .shadow.hover-effect:hover {
+                    box-shadow: 0 1rem 3rem rgba(0,0,0,.175) !important;
+                }
+                .shadow-lg.hover-effect:hover {
+                    box-shadow: 0 2rem 5rem rgba(0,0,0,.2) !important;
+                }
+            </style>
+            
+            <h4>Shadow with different colors</h4>
+            <div class="demo-box text-center">
+                <div class="shadow shadow-primary p-3 mb-4 bg-body rounded d-inline-block m-2">Primary shadow</div>
+                <div class="shadow shadow-success p-3 mb-4 bg-body rounded d-inline-block m-2">Success shadow</div>
+                <div class="shadow shadow-danger p-3 mb-4 bg-body rounded d-inline-block m-2">Danger shadow</div>
+            </div>
+            
+            <style>
+                .shadow-primary {
+                    box-shadow: 0 .5rem 1rem rgba(13,110,253,.15) !important;
+                }
+                .shadow-success {
+                    box-shadow: 0 .5rem 1rem rgba(25,135,84,.15) !important;
+                }
+                .shadow-danger {
+                    box-shadow: 0 .5rem 1rem rgba(220,53,69,.15) !important;
+                }
+            </style>
+            
+            <h4>Inset shadow</h4>
+            <div class="demo-box text-center">
+                <div class="p-3 mb-4 bg-body rounded d-inline-block m-2" style="box-shadow: inset 0 0 10px rgba(0,0,0,0.1);">Inset shadow</div>
+                <div class="p-3 mb-4 bg-body rounded d-inline-block m-2" style="box-shadow: inset 0 0 15px rgba(13,110,253,0.2);">Primary inset shadow</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

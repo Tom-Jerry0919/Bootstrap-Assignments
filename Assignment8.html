@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Data Alignment - Bootstrap Assignment</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #6c5ce7 0%, #0984e3 100%);
+            color: white;
+            padding: 30px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .assignment-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #6c5ce7;
+            border-bottom: 2px solid #6c5ce7;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .student-info {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        .mobile-table {
+            margin: 20px 0;
+        }
+        .mobile-table th {
+            background-color: #6c5ce7;
+            color: white;
+        }
+        .list-container {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .overflow-container {
+            height: 200px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .pagination-container {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .brand-logo {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .samsung { background-color: #1428a0; }
+        .apple { background-color: #000; }
+        .xiaomi { background-color: #ff6700; }
+        .google { background-color: #4285f4; }
+        .oneplus { background-color: #eb0029; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-mobile-alt me-2"></i>Responsive Data Alignment</h1>
+            <p class="lead">Bootstrap Implementation for Responsive Design Elements</p>
+        </div>
+
+        <div class="student-info">
+            <h4><i class="fas fa-user-graduate me-2"></i>Student Information</h4>
+            <p><strong>Name:</strong> Vasanth.A</p>
+            <p><strong>Assignment:</strong> Responsive Data Alignment with Bootstrap</p>
+            <p><strong>Date:</strong> <span id="current-date"></span></p>
+        </div>
+
+        <!-- Mobile Phone Information Table -->
+        <div class="assignment-section">
+            <h2><i class="fas fa-table me-2"></i>1. Mobile Phone Information Table</h2>
+            <p>Responsive table displaying mobile phone information with different screen size behaviors.</p>
+            
+            <div class="table-responsive mobile-table">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Model Name</th>
+                            <th>Brand</th>
+                            <th>Price (₹)</th>
+                            <th>RAM</th>
+                            <th>Storage</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Galaxy S23 Ultra</td>
+                            <td><span class="brand-logo samsung">S</span> Samsung</td>
+                            <td>₹1,24,999</td>
+                            <td>12 GB</td>
+                            <td>256 GB</td>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                4.5
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>iPhone 14 Pro Max</td>
+                            <td><span class="brand-logo apple">A</span> Apple</td>
+                            <td>₹1,39,900</td>
+                            <td>6 GB</td>
+                            <td>128 GB</td>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                4.8
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Redmi Note 12 Pro</td>
+                            <td><span class="brand-logo xiaomi">X</span> Xiaomi</td>
+                            <td>₹29,999</td>
+                            <td>8 GB</td>
+                            <td>128 GB</td>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="far fa-star text-warning"></i>
+                                4.0
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Pixel 7 Pro</td>
+                            <td><span class="brand-logo google">G</span> Google</td>
+                            <td>₹84,999</td>
+                            <td>12 GB</td>
+                            <td>128 GB</td>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                4.3
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>OnePlus 11</td>
+                            <td><span class="brand-logo oneplus">O</span> OnePlus</td>
+                            <td>₹61,999</td>
+                            <td>16 GB</td>
+                            <td>256 GB</td>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="far fa-star text-warning"></i>
+                                4.2
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="alert alert-info mt-3">
+                <i class="fas fa-info-circle me-2"></i>
+                This table is responsive - try resizing your browser window to see how it adapts to different screen sizes.
+            </div>
+        </div>
+
+        <!-- Responsive Unordered List -->
+        <div class="assignment-section">
+            <h2><i class="fas fa-list me-2"></i>2. Responsive Unordered List</h2>
+            <p>Different types of responsive unordered lists with various Bootstrap classes.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="list-container">
+                        <h5>Default List</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item">Mobile Phones</li>
+                            <li class="list-group-item">Laptops</li>
+                            <li class="list-group-item">Tablets</li>
+                            <li class="list-group-item">Smart Watches</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="list-container">
+                        <h5>List with Badges</h5>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Samsung
+                                <span class="badge bg-primary rounded-pill">24</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Apple
+                                <span class="badge bg-primary rounded-pill">18</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Xiaomi
+                                <span class="badge bg-primary rounded-pill">32</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="list-container">
+                        <h5>Actionable List</h5>
+                        <div class="list-group">
+                            <a href="#" class="list-group-item list-group-item-action active">
+                                <i class="fas fa-mobile-alt me-2"></i> Mobile Devices
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="fas fa-laptop me-2"></i> Laptops
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="fas fa-tablet-alt me-2"></i> Tablets
+                            </a>
+                            <a href="#" class="list-group-item list-group-item-action">
+                                <i class="fas fa-clock me-2"></i> Smart Watches
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="list-container">
+                        <h5>Horizontal List</h5>
+                        <ul class="list-group list-group-horizontal-md mb-3">
+                            <li class="list-group-item">Home</li>
+                            <li class="list-group-item">Products</li>
+                            <li class="list-group-item">About</li>
+                            <li class="list-group-item">Contact</li>
+                        </ul>
+                        
+                        <h5>Flush List</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">First item</li>
+                            <li class="list-group-item">Second item</li>
+                            <li class="list-group-item">Third item</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overflow Concepts -->
+        <div class="assignment-section">
+            <h2><i class="fas fa-overflow me-2"></i>3. Responsive Overflow Design</h2>
+            <p>Demonstration of different overflow properties and their responsive behavior.</p>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Overflow Auto</h5>
+                    <div class="overflow-container overflow-auto">
+                        <p>This container has <code>overflow-auto</code> applied. If the content exceeds the container height, scrollbars will appear automatically.</p>
+                        <p>Mobile phones have evolved significantly over the past decade. From basic calling devices to powerful smartphones that can handle everything from photography to gaming.</p>
+                        <p>The latest smartphones feature high-resolution displays, powerful processors, advanced camera systems, and long-lasting batteries.</p>
+                        <p>With 5G connectivity becoming standard, mobile devices are faster than ever before, enabling seamless streaming, gaming, and browsing experiences.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5>Overflow Hidden</h5>
+                    <div class="overflow-container overflow-hidden">
+                        <p>This container has <code>overflow-hidden</code> applied. Content that exceeds the container height will be clipped and not visible.</p>
+                        <p>Mobile phones have evolved significantly over the past decade. From basic calling devices to powerful smartphones that can handle everything from photography to gaming.</p>
+                        <p>The latest smartphones feature high-resolution displays, powerful processors, advanced camera systems, and long-lasting batteries.</p>
+                        <p>With 5G connectivity becoming standard, mobile devices are faster than ever before, enabling seamless streaming, gaming, and browsing experiences.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5>Horizontal Scroll</h5>
+                    <div class="overflow-auto">
+                        <div class="d-flex" style="width: 120%;">
+                            <div class="card me-3" style="width: 18rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title">Samsung</h5>
+                                    <p class="card-text">Leading Android smartphone manufacturer with innovative features.</p>
+                                </div>
+                            </div>
+                            <div class="card me-3" style="width: 18rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title">Apple</h5>
+                                    <p class="card-text">Premium iOS devices known for their ecosystem integration.</p>
+                                </div>
+                            </div>
+                            <div class="card me-3" style="width: 18rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title">Xiaomi</h5>
+                                    <p class="card-text">Value-focused smartphones with high-end specifications.</p>
+                                </div>
+                            </div>
+                            <div class="card" style="width: 18rem;">
+                                <div class="card-body">
+                                    <h5 class="card-title">Google</h5>
+                                    <p class="card-text">Pixel phones with pure Android experience and computational photography.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h5>Text Truncation</h5>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Long text will be truncated</h5>
+                            <!-- Block level -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="text-truncate">
+                                        This is a very long text that will be truncated with ellipsis when it exceeds the container width. This demonstrates the text truncation utility class.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Inline level -->
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <span class="d-inline-block text-truncate" style="max-width: 100%;">
+                                        This is another very long text that will be truncated with ellipsis when it exceeds the container width.
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination with Icons -->
+        <div class="assignment-section">
+            <h2><i class="fas fa-file-alt me-2"></i>4. Responsive Pagination with Icons</h2>
+            <p>Different pagination styles with icons that adapt to various screen sizes.</p>
+            
+            <h5>Basic Pagination</h5>
+            <div class="pagination-container">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <h5>Pagination with Icons</h5>
+            <div class="pagination-container">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true"><i class="fas fa-angle-double-left"></i></span>
+                            </a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true"><i class="fas fa-angle-double-right"></i></span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <h5>Advanced Pagination with Icons</h5>
+            <div class="pagination-container">
+                <nav aria-label="Advanced page navigation">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="fas fa-step-backward me-1"></i> First
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-chevron-left me-1"></i> Prev
+                            </a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item active" aria-current="page">
+                            <a class="page-link" href="#">2</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                Next <i class="fas fa-chevron-right ms-1"></i>
+                            </a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                Last <i class="fas fa-step-forward ms-1"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <h5>Responsive Pagination</h5>
+            <div class="pagination-container">
+                <nav aria-label="Responsive pagination">
+                    <ul class="pagination pagination-sm">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">
+                                <i class="fas fa-angle-left"></i>
+                            </a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">
+                                <i class="fas fa-angle-right"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- <div class="footer">
+            <p>Copyright © 2020 Imagecon India Private Limited. All Rights Reserved.</p>
+            <p>Assignment completed by Vasanth.A</p>
+        </div> -->
+    </div>
+
+    <!-- Bootstrap JS with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Set current date
+        const now = new Date();
+        document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>
